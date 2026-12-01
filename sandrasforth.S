@@ -20,7 +20,7 @@
 
 .set CELL, 8
 .set LATEST, 0
-.set IMMEDIATE, (1 << 7)
+.set IMMEDIATE, 1 << 7
 
 .macro DUP # x -- x x
 	subq $CELL, %rbp
