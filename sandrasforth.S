@@ -719,90 +719,85 @@ DEFWORD type, "type" # addr u --
 	.quad exit
 
 DEFWORD parse, "parse" # char -- addr u
-	.quad rpush
 	.quad toin
 	.quad fetch
-	.quad dup
+	.quad lit, input + 1
+	.quad add
+	.quad toin
+	.quad fetch
+	.quad rpush
+	.quad rpush
 
 0:
 	.quad dup
-	.quad tickinput
-	.quad cfetch
-	.quad uless
-	.quad over
+	.quad toin
+	.quad fetch
 	.quad lit, input + 1
 	.quad add
 	.quad cfetch
-	.quad rpull
-	.quad dup
-	.quad rpush
 	.quad equals
-	.quad invert
-	.quad and
-
-	.quad zbranch, 0f
-
-	.quad inc
-
-	.quad branch, 0b
-
-0:
-	.quad rpull
-	.quad drop
-	.quad dup
+	.quad toin
+	.quad fetch
+	.quad tickinput
+	.quad cfetch
+	.quad equals
+	.quad or
+	.quad toin
+	.quad fetch
 	.quad inc
 	.quad toin
 	.quad store
-	.quad over
-	.quad sub
-	.quad rpush
-	.quad lit, input + 1
-	.quad add
+
+	.quad zbranch, 0b
+
+	.quad drop
 	.quad rpull
+	.quad toin
+	.quad fetch
+	.quad rpull
+	.quad sub
+	.quad dec
 
 	.quad exit
 
 DEFWORD word, "word" # char -- addr
-	.quad rpush
-	.quad toin
-	.quad fetch
-
 0:
 	.quad dup
-	.quad tickinput
-	.quad cfetch
-	.quad uless
-	.quad over
+	.quad toin
+	.quad fetch
 	.quad lit, input + 1
 	.quad add
 	.quad cfetch
-	.quad rpull
-	.quad dup
-	.quad rpush
 	.quad equals
+	.quad toin
+	.quad fetch
+	.quad tickinput
+	.quad cfetch
+	.quad uless
 	.quad and
 
 	.quad zbranch, 0f
 
+	.quad toin
+	.quad fetch
 	.quad inc
+	.quad toin
+	.quad store
 
 	.quad branch, 0b
 
 0:
-	.quad toin
-	.quad store
-	.quad tickbuffer
-	.quad rpull
 	.quad parse
 	.quad lit, IMMEDIATE - 1
 	.quad min
-	.quad rpush
-	.quad over
-	.quad rpull
-	.quad over
+	.quad dup
+	.quad tickbuffer
 	.quad cstore
-	.quad count
+	.quad rpush
+	.quad lit, buffer + 1
+	.quad rpull
 	.quad cmove
+	.quad tickbuffer
 
 	.quad exit
 

@@ -42,22 +42,30 @@
 
 : type ( addr u -- ) begin ?dup if >r dup c@ emit 1+ r> 1- repeat drop ;
 
-: parse ( char -- addr u ) >r >in @ dup
+: parse ( char -- addr u )
+  >in @ [ 'input 1+ ] literal +
+  >in @
+  >r >r
   begin
-    dup 'input c@ u< over [ 'input 1+ ] literal + c@ r> dup >r = invert and
-  if
-    1+
-  repeat
-  r> drop dup 1+ >in ! over - >r [ 'input 1+ ] literal + r> ;
+    dup >in @ [ 'input 1+ ] literal + c@ =
+    >in @ 'input c@ =
+    or
+    >in @ 1+ >in !
+  until
+  drop r> >in @ r> - 1- ;
 
-: word ( char -- addr ) >r >in @
+: word ( char -- addr )
   begin
-    dup 'input c@ u< over [ 'input 1+ ] literal + c@ r> dup >r = and
+    dup >in @ [ 'input 1+ ] literal + c@ =
+    >in @ 'input c@ u<
+    and
   if
-    1+
+    >in @ 1+ >in !
   repeat
-  >in ! 'buffer r> parse [ immediate-flag 1- ] literal min
-  >r over r> over c! count cmove ;
+  parse [ immediate-flag 1- ] literal min
+  dup 'buffer c!
+  >r [ 'buffer 1+ ] literal r> cmove
+  'buffer ;
 
 : c>number ( char -- n ) [char] 0 - 9 over <
   if [ char A char 0 - 10 - ] literal - dup 10 < or then ;
