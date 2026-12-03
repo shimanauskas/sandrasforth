@@ -564,7 +564,7 @@ DEFWORD cmove, "cmove" # addr1 addr2 u --
 0:
 	.quad qdup
 
-	.quad zbranch, 0f
+	.quad zbranch, 1f
 
 	.quad rpush
 	.quad over
@@ -580,7 +580,7 @@ DEFWORD cmove, "cmove" # addr1 addr2 u --
 
 	.quad branch, 0b
 
-0:
+1:
 	.quad twodrop
 
 	.quad exit
@@ -615,7 +615,7 @@ DEFWORD sequals, "s=" # addr1 u1 addr2 u2 -- flag
 	.quad over
 	.quad equals
 
-	.quad zbranch, 1f
+	.quad zbranch, 2f
 
 0:
 	.quad dup
@@ -629,7 +629,7 @@ DEFWORD sequals, "s=" # addr1 u1 addr2 u2 -- flag
 	.quad rpull
 	.quad and
 
-	.quad zbranch, 0f
+	.quad zbranch, 1f
 
 	.quad rpush
 	.quad inc
@@ -640,7 +640,7 @@ DEFWORD sequals, "s=" # addr1 u1 addr2 u2 -- flag
 
 	.quad branch, 0b
 
-0:
+1:
 	.quad rpull
 	.quad nip
 	.quad nip
@@ -648,7 +648,7 @@ DEFWORD sequals, "s=" # addr1 u1 addr2 u2 -- flag
 
 	.quad exit
 
-1:
+2:
 	.quad twonip
 	.quad drop
 	.quad lit, 0
@@ -701,7 +701,7 @@ DEFWORD type, "type" # addr u --
 0:
 	.quad qdup
 
-	.quad zbranch, 0f
+	.quad zbranch, 1f
 
 	.quad rpush
 	.quad dup
@@ -713,7 +713,7 @@ DEFWORD type, "type" # addr u --
 
 	.quad branch, 0b
 
-0:
+1:
 	.quad drop
 
 	.quad exit
@@ -776,7 +776,7 @@ DEFWORD word, "word" # char -- addr
 	.quad uless
 	.quad and
 
-	.quad zbranch, 0f
+	.quad zbranch, 1f
 
 	.quad toin
 	.quad fetch
@@ -786,7 +786,7 @@ DEFWORD word, "word" # char -- addr
 
 	.quad branch, 0b
 
-0:
+1:
 	.quad parse
 	.quad lit, IMMEDIATE - 1
 	.quad min
@@ -837,7 +837,7 @@ DEFWORD utonumber, "u>number" # 0 addr1 u1 -- u2 addr2 u3
 	.quad rpull
 	.quad and
 
-	.quad zbranch, 0f
+	.quad zbranch, 1f
 
 	.quad rpush
 	.quad rpush
@@ -853,7 +853,7 @@ DEFWORD utonumber, "u>number" # 0 addr1 u1 -- u2 addr2 u3
 
 	.quad branch, 0b
 
-0:
+1:
 	.quad nip
 	.quad rpull
 
@@ -933,7 +933,7 @@ DEFWORD find, "find" # addr -- addr 0 | xt 1 | xt -1
 	.quad rpull
 	.quad dup
 
-	.quad zbranch, 0f
+	.quad zbranch, 4f
 
 	.quad nip
 	.quad dup
@@ -947,21 +947,21 @@ DEFWORD find, "find" # addr -- addr 0 | xt 1 | xt -1
 	.quad invert
 	.quad or
 
-	.quad zbranch, 1f
+	.quad zbranch, 2f
 
 	.quad lit, 1
 
-	.quad branch, 2f
-
-1:
-	.quad lit, -1
+	.quad branch, 3f
 
 2:
+	.quad lit, -1
+
+3:
 	.quad rpush
 	.quad tocode
 	.quad rpull
 
-0:
+4:
 	.quad exit
 
 DEFWORD lbracket, "[", IMMEDIATE
@@ -1042,7 +1042,7 @@ DEFWORD interpret, "interpret"
 	.quad dup
 	.quad cfetch
 
-	.quad zbranch, 4f
+	.quad zbranch, 6f
 
 	.quad find
 	.quad qdup
@@ -1061,7 +1061,7 @@ DEFWORD interpret, "interpret"
 	.quad execute
 
 2:
-	.quad branch, 2f
+	.quad branch, 5f
 
 3:
 	.quad lit, 0
@@ -1070,7 +1070,7 @@ DEFWORD interpret, "interpret"
 	.quad tonumber
 	.quad nip
 
-	.quad zbranch, 1f
+	.quad zbranch, 4f
 
 	.quad drop
 	.quad count
@@ -1078,21 +1078,21 @@ DEFWORD interpret, "interpret"
 	.quad lit, '?'
 	.quad emit
 
-	.quad branch, 2f
+	.quad branch, 5f
 
-1:
+4:
 	.quad nip
 	.quad state
 	.quad fetch
 
-	.quad zbranch, 2f
+	.quad zbranch, 5f
 
 	.quad literal
 
-2:
+5:
 	.quad branch, 0b
 
-4:
+6:
 	.quad drop
 
 	.quad exit
