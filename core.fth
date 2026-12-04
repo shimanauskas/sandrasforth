@@ -24,13 +24,16 @@
          latest @ ['] lit , , ['] latest , ['] ! , postpone ; ;
 
 : constant ( x -- ) : postpone literal postpone ; ;
+
 : variable here @ 0 over ! dup cell + here ! constant ;
 
 :  char  ( -- char ) bl word 1+ c@ ;
+
 : [char] ( -- char ) char postpone literal ; immediate
 
 : c" ( -- addr ) ['] branch , here @ >r 0 , here @ [char] " parse s,
   here @ r> ! postpone literal ; immediate
+
 : s" ( -- addr u ) postpone c" ['] count , ; immediate
 : ."               postpone s" ['] type  , ; immediate
 

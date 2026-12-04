@@ -1,4 +1,5 @@
 : 2dup ( x1 x2 -- x1 x2 x1 x2 ) over over ;
+
 : ?dup ( x -- 0 | x x ) dup if dup then ;
 
 : flag ( x -- flag ) if -1 exit then 0 ;
@@ -32,6 +33,7 @@
     begin dup >r >r over c@ over c@ = r> and if >r 1+ r> 1+ r> 1- repeat
     r> nip nip 0= exit
   then
+
   2nip drop 0 ;
 
 : refill 0 'input c! 0 >in !
@@ -46,12 +48,14 @@
   >in @ [ 'input 1+ ] literal +
   >in @
   >r >r
+
   begin
     dup >in @ [ 'input 1+ ] literal + c@ =
     >in @ 'input c@ =
     or
     >in @ 1+ >in !
   until
+
   drop r> >in @ r> - 1- ;
 
 : word ( char -- addr )
@@ -62,6 +66,7 @@
   if
     >in @ 1+ >in !
   repeat
+
   parse [ immediate-flag 1- ] literal min
   dup 'buffer c!
   >r [ 'buffer 1+ ] literal r> cmove
@@ -76,6 +81,7 @@
   if
     >r >r base @ * r> + r> 1+ r> 1-
   repeat
+
   nip r> ;
 
 : >number ( 0 addr1 u1 -- n addr2 u2 ) over c@ [char] - =
@@ -92,7 +98,9 @@
       [ immediate-flag 1- ] literal and s=
     then
   until
+
   drop r> dup
+
   if
     nip dup cell + c@ immediate-flag and state @ invert or
     if 1 else -1 then >r >code r>
@@ -127,6 +135,7 @@
       then
     then
   repeat
+
   drop ;
 
 : main begin refill interpret again [ reveal main
