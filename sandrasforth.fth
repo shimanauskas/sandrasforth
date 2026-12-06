@@ -68,9 +68,9 @@
   repeat
 
   parse [ immediate-flag 1- ] literal min
-  dup 'buffer c!
-  >r [ 'buffer 1+ ] literal r> cmove
-  'buffer ;
+  dup 'buf c!
+  >r [ 'buf 1+ ] literal r> cmove
+  'buf ;
 
 : c>number ( char -- n ) [char] 0 - 9 over <
   if [ char A char 0 - 10 - ] literal - dup 10 < or then ;

@@ -412,7 +412,7 @@ DEFCONST lf,             "lf",             '\n'       # -- char
 DEFCONST bl,             "bl",             ' '        # -- char
 DEFCONST immediate_flag, "immediate-flag", IMMEDIATE  # -- x
 DEFCONST tickinput,      "'input",         input      # -- addr
-DEFCONST tickbuffer,     "'buffer",        buffer     # -- addr
+DEFCONST tickbuf,        "'buf",           buf        # -- addr
 
 .data
 
@@ -791,13 +791,13 @@ DEFWORD word, "word" # char -- addr
 	.quad lit, IMMEDIATE - 1
 	.quad min
 	.quad dup
-	.quad tickbuffer
+	.quad tickbuf
 	.quad cstore
 	.quad rpush
-	.quad lit, buffer + 1
+	.quad lit, buf + 1
 	.quad rpull
 	.quad cmove
-	.quad tickbuffer
+	.quad tickbuf
 
 	.quad exit
 
@@ -1110,7 +1110,7 @@ DEFINE main, "main"
 input:
 	.skip 0x100
 
-buffer:
+buf:
 	.skip 0x100
 
 	.skip 0x1000
