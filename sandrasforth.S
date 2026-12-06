@@ -407,29 +407,29 @@ DEFCODE bye,      "bye"
 DEFCODE key,      "key"
 DEFCODE emit,     "emit"
 
-DEFCONST cell,           "cell",           CELL       # -- u
-DEFCONST lf,             "lf",             '\n'       # -- char
-DEFCONST bl,             "bl",             ' '        # -- char
-DEFCONST immediate_flag, "immediate-flag", IMMEDIATE  # -- x
-DEFCONST tickinput,      "'input",         input      # -- addr
-DEFCONST tickbuf,        "'buf",           buf        # -- addr
+DEFCONST cell,           "cell",           CELL
+DEFCONST lf,             "lf",             '\n'
+DEFCONST bl,             "bl",             ' '
+DEFCONST immediate_flag, "immediate-flag", IMMEDIATE
+DEFCONST tickinput,      "'input",         input
+DEFCONST tickbuf,        "'buf",           buf
 
 .data
 
-DEFVAR toin,    ">in",     0          # -- addr
-DEFVAR state,   "state",   0          # -- addr
-DEFVAR here,    "here",    vocabulary # -- addr
-DEFVAR latest,  "latest",  head_main  # -- addr
-DEFVAR current, "current", head_main  # -- addr
-DEFVAR base,    "base",    10         # -- addr
+DEFVAR toin,    ">in",     0
+DEFVAR state,   "state",   0
+DEFVAR here,    "here",    vocabulary
+DEFVAR latest,  "latest",  head_main
+DEFVAR current, "current", head_main
+DEFVAR base,    "base",    10
 
-DEFWORD twodup, "2dup" # x1 x2 -- x1 x2 x1 x2
+DEFWORD twodup, "2dup"
 	.quad over
 	.quad over
 
 	.quad exit
 
-DEFWORD qdup, "?dup" # x -- 0 | x x
+DEFWORD qdup, "?dup"
 	.quad dup
 
 	.quad zbranch, 0f
@@ -439,7 +439,7 @@ DEFWORD qdup, "?dup" # x -- 0 | x x
 0:
 	.quad exit
 
-DEFWORD flag, "flag" # x -- flag
+DEFWORD flag, "flag"
 	.quad zbranch, 0f
 
 	.quad lit, -1
@@ -451,26 +451,26 @@ DEFWORD flag, "flag" # x -- flag
 
 	.quad exit
 
-DEFWORD zequals, "0=" # x -- flag
+DEFWORD zequals, "0="
 	.quad flag
 	.quad invert
 
 	.quad exit
 
-DEFWORD equals, "=" # x1 x2 -- flag
+DEFWORD equals, "="
 	.quad xor
 	.quad zequals
 
 	.quad exit
 
-DEFWORD zless, "0<" # n -- flag
+DEFWORD zless, "0<"
 	.quad lit, 1 << (CELL * 8 - 1)
 	.quad and
 	.quad flag
 
 	.quad exit
 
-DEFWORD less, "<" # n1 n2 -- flag
+DEFWORD less, "<"
 	.quad twodup
 	.quad xor
 	.quad zless
@@ -488,7 +488,7 @@ DEFWORD less, "<" # n1 n2 -- flag
 
 	.quad exit
 
-DEFWORD uless, "u<" # u1 u2 -- flag
+DEFWORD uless, "u<"
 	.quad twodup
 	.quad xor
 	.quad zless
@@ -506,7 +506,7 @@ DEFWORD uless, "u<" # u1 u2 -- flag
 
 	.quad exit
 
-DEFWORD min, "min" # n1 n2 -- n3
+DEFWORD min, "min"
 	.quad twodup
 	.quad less
 
@@ -521,7 +521,7 @@ DEFWORD min, "min" # n1 n2 -- n3
 
 	.quad exit
 
-DEFWORD ccomma, "c," # char --
+DEFWORD ccomma, "c,"
 	.quad here
 	.quad fetch
 	.quad dup
@@ -532,7 +532,7 @@ DEFWORD ccomma, "c," # char --
 
 	.quad exit
 
-DEFWORD comma, "," # x --
+DEFWORD comma, ","
 	.quad here
 	.quad fetch
 	.quad dup
@@ -544,7 +544,7 @@ DEFWORD comma, "," # x --
 
 	.quad exit
 
-DEFWORD aligned, "aligned" # x1 -- x2
+DEFWORD aligned, "aligned"
 	.quad lit, CELL - 1
 	.quad add
 	.quad lit, -CELL
@@ -552,7 +552,7 @@ DEFWORD aligned, "aligned" # x1 -- x2
 
 	.quad exit
 
-DEFWORD count, "count" # addr1 -- addr2 u
+DEFWORD count, "count"
 	.quad inc
 	.quad dup
 	.quad dec
@@ -560,7 +560,7 @@ DEFWORD count, "count" # addr1 -- addr2 u
 
 	.quad exit
 
-DEFWORD cmove, "cmove" # addr1 addr2 u --
+DEFWORD cmove, "cmove"
 0:
 	.quad qdup
 
@@ -585,7 +585,7 @@ DEFWORD cmove, "cmove" # addr1 addr2 u --
 
 	.quad exit
 
-DEFWORD scomma, "s," # addr u --
+DEFWORD scomma, "s,"
 	.quad dup
 	.quad ccomma
 	.quad dup
@@ -605,7 +605,7 @@ DEFWORD scomma, "s," # addr u --
 
 	.quad exit
 
-DEFWORD sequals, "s=" # addr1 u1 addr2 u2 -- flag
+DEFWORD sequals, "s="
 	.quad rpush
 	.quad over
 	.quad rpush
@@ -697,7 +697,7 @@ DEFWORD refill, "refill"
 
 	.quad exit
 
-DEFWORD type, "type" # addr u --
+DEFWORD type, "type"
 0:
 	.quad qdup
 
@@ -718,7 +718,7 @@ DEFWORD type, "type" # addr u --
 
 	.quad exit
 
-DEFWORD parse, "parse" # char -- addr u
+DEFWORD parse, "parse"
 	.quad toin
 	.quad fetch
 	.quad lit, input + 1
@@ -760,7 +760,7 @@ DEFWORD parse, "parse" # char -- addr u
 
 	.quad exit
 
-DEFWORD word, "word" # char -- addr
+DEFWORD word, "word"
 0:
 	.quad dup
 	.quad toin
@@ -801,7 +801,7 @@ DEFWORD word, "word" # char -- addr
 
 	.quad exit
 
-DEFWORD ctonumber, "c>number" # char -- n
+DEFWORD ctonumber, "c>number"
 	.quad lit, '0'
 	.quad sub
 	.quad lit, 9
@@ -820,7 +820,7 @@ DEFWORD ctonumber, "c>number" # char -- n
 0:
 	.quad exit
 
-DEFWORD utonumber, "u>number" # 0 addr1 u1 -- u2 addr2 u3
+DEFWORD utonumber, "u>number"
 0:
 	.quad dup
 	.quad rpush
@@ -859,7 +859,7 @@ DEFWORD utonumber, "u>number" # 0 addr1 u1 -- u2 addr2 u3
 
 	.quad exit
 
-DEFWORD tonumber, ">number" # 0 addr1 u1 -- n addr2 u2
+DEFWORD tonumber, ">number"
 	.quad over
 	.quad cfetch
 	.quad lit, '-'
@@ -886,7 +886,7 @@ DEFWORD tonumber, ">number" # 0 addr1 u1 -- n addr2 u2
 1:
 	.quad exit
 
-DEFWORD tocode, ">code" # addr1 -- addr2
+DEFWORD tocode, ">code"
 	.quad cell
 	.quad add
 	.quad count
@@ -897,7 +897,7 @@ DEFWORD tocode, ">code" # addr1 -- addr2
 
 	.quad exit
 
-DEFWORD find, "find" # addr -- addr 0 | xt 1 | xt -1
+DEFWORD find, "find"
 	.quad dup
 	.quad latest
 	.quad rpush
@@ -1012,7 +1012,7 @@ DEFWORD semicolon, ";", IMMEDIATE
 
 	.quad exit
 
-DEFWORD tick, "'" # -- 0 | xt
+DEFWORD tick, "'"
 	.quad bl
 	.quad word
 	.quad find
@@ -1028,7 +1028,7 @@ DEFWORD tick, "'" # -- 0 | xt
 
 	.quad exit
 
-DEFWORD literal, "literal", IMMEDIATE # x --
+DEFWORD literal, "literal", IMMEDIATE
 	.quad lit, lit
 	.quad comma
 	.quad comma

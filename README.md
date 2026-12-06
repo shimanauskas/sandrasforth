@@ -7,6 +7,9 @@ number of primitives, however, each primitive should be kept small.
 
 Since .text and .data are not mixed, CPU caches stay clean.
 
+sandrasforth.fth reflects (with stack comments) most of the threaded code
+(except constants and variables) in sandrasforth.S.
+
 ## How to run
 
 If you're on a Debian-based x86-64 Linux distribution, first install `binutils`
