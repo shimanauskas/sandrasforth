@@ -95,9 +95,9 @@ DEFWORD \body, "\name"
 	.quad exit
 .endm
 
-.text
-
 .global _start
+
+.section .text
 
 _start:
 	movl $dstack, %ebp
@@ -365,7 +365,7 @@ code_emit: # char --
 
 	NEXT
 
-.align 0x40
+.section .rodata
 
 DEFCODE enter,    "enter"
 DEFCODE branch,   "branch"
@@ -414,7 +414,7 @@ DEFCONST immediate_flag, "immediate-flag", IMMEDIATE
 DEFCONST tickinput,      "'input",         input
 DEFCONST tickbuf,        "'buf",           buf
 
-.data
+.section .data
 
 DEFVAR toin,    ">in",     0
 DEFVAR state,   "state",   0
@@ -1103,7 +1103,7 @@ DEFINE main, "main"
 
 	.quad branch, main
 
-.bss
+.section .bss
 
 .align 0x40
 
